@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMate - Your Personal Mental Health Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #10b981;
+            --secondary-light: #34d399;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border-color: #e5e7eb;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: slideUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: slideUp 1s ease-out 0.4s both;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Book Appointment Section */
+        .booking {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .booking-form {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .time-slot:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .time-slot.selected {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .book-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .book-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .meeting-frame {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .meeting-frame.active {
+            display: block;
+        }
+
+        #jitsi-container {
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .meeting-info {
+            padding: 1rem;
+            text-align: center;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        /* How It Helps Section */
+        .how-it-helps {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            color: var(--primary-color);
+        }
+
+        .benefit-content h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Myths & Facts Section */
+        .myths-facts {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .myths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .myth-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .myth-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .myth-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .myth-label.myth {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .myth-label.fact {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .myth-card h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .myth-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Doctors Section */
+        .doctors {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .doctor-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+        }
+
+        .doctor-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 2rem auto 1.5rem;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            border: 4px solid var(--primary-color);
+        }
+
+        .doctor-info {
+            padding: 0 2rem 2.5rem;
+        }
+
+        .doctor-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-experience {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-hospital {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .doctor-contact {
+            background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .doctor-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer h3 {
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: #374151;
+            margin: 2rem 0;
+        }
+
+        .footer-bottom {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .services,
+            .how-it-helps,
+            .myths-facts,
+            .doctors,
+            .booking {
+                padding: 60px 0;
+            }
+
+            .services-grid,
+            .benefits-grid,
+            .myths-grid,
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card,
+            .myth-card,
+            .doctor-card {
+                margin: 0 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .time-slots {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                🤖 MindMate
+            </div>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#booking">Book Appointment</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#myths">Myths & Facts</a></li>
+                    <li><a href="#doctors">Our Partners</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Your Personal Mental Health Companion</h1>
+            <p>Experience compassionate AI-powered mental health support with MindMate - available 24/7 to guide your wellness journey</p>
+            <a href="#services" class="cta-button">Explore Our Services</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Services</h2>
+                <p>Comprehensive mental health support designed to empower your well-being</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">🗓️</div>
+                    <h3>Book a Counselor Appointment</h3>
+                    <p>Seamlessly connect with professional counselors. Our AI assistant collects your details and preferences to schedule appointments with qualified mental health professionals at your convenience.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">💡</div>
+                    <h3>Daily Mental Health Suggestions</h3>
+                    <p>Receive personalized daily tips including mindfulness practices, sleep hygiene advice, journaling prompts, and stress management techniques tailored to your unique needs.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">❓</div>
+                    <h3>Myths & Facts Education</h3>
+                    <p>Combat mental health stigma with evidence-based information. Learn the truth about mental health conditions and dispel common misconceptions through scientifically-backed facts.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">🧘</div>
+                    <h3>Personalized Exercise Recommendations</h3>
+                    <p>Get customized wellness activities based on your mood and preferences, including breathing exercises, yoga routines, meditation practices, and movement therapy suggestions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Appointment Section -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Book Your Appointment</h2>
+                <p>Schedule a consultation with our experienced mental health professionals</p>
+            </div>
+            
+            <div class="booking-container">
+                <div class="booking-form fade-in">
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="patientName">Full Name</label>
+                            <input type="text" id="patientName" name="patientName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patientEmail">Email Address</label>
+                            <input type="email" id="patientEmail" name="patientEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input type="tel" id="patientPhone" name="patientPhone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="doctorSelect">Select Doctor</label>
+                            <select id="doctorSelect" name="doctorSelect" required>
+                                <option value="">Choose a doctor...</option>
+                                <option value="dr-priyanka">Dr. Priyanka Ambhore - Child Psychologist</option>
+                                <option value="dr-kiran">Dr. Kiran Advane - Psychologist</option>
+                                <option value="amruta">Amruta Bansode - Master's of Psychology</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date</label>
+                            <input type="date" id="appointmentDate" name="appointmentDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Available Time Slots</label>
+                            <div class="time-slots">
+                                <div class="time-slot" data-time="09:00">9:00 AM</div>
+                                <div class="time-slot" data-time="09:30">9:30 AM</div>
+                                <div class="time-slot" data-time="10:00">10:00 AM</div>
+                                <div class="time-slot" data-time="10:30">10:30 AM</div>
+                                <div class="time-slot" data-time="11:00">11:00 AM</div>
+                                <div class="time-slot" data-time="11:30">11:30 AM</div>
+                                <div class="time-slot" data-time="14:00">2:00 PM</div>
+                                <div class="time-slot" data-time="14:30">2:30 PM</div>
+                                <div class="time-slot" data-time="15:00">3:00 PM</div>
+                                <div class="time-slot" data-time="15:30">3:30 PM</div>
+                                <div class="time-slot" data-time="16:00">4:00 PM</div>
+                                <div class="time-slot" data-time="16:30">4:30 PM</div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="book-btn" id="bookBtn">Book Appointment</button>
+                    </form>
+                </div>
+                
+                <div class="meeting-frame" id="meetingFrame">
+                    <div class="meeting-info">
+                        <h3>Your Appointment</h3>
+                        <p id="meetingDetails">Meeting will start here...</p>
+                    </div>
+                    <div id="jitsi-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Helps Section -->
+    <section class="how-it-helps" id="benefits">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>How MindMate Helps You</h2>
+                <p>Discover the transformative benefits of AI-powered mental health support</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">💪</div>
+                    <div class="benefit-content">
+                        <h4>Build Resilience</h4>
+                        <p>Develop coping strategies and emotional resilience through evidence-based techniques and daily practice recommendations.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🌟</div>
+                    <div class="benefit-content">
+                        <h4>24/7 Availability</h4>
+                        <p>Access mental health support anytime, anywhere. No waiting rooms, no appointments - just immediate, compassionate assistance when you need it most.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🔒</div>
+                    <div class="benefit-content">
+                        <h4>Safe & Private</h4>
+                        <p>Share your thoughts in a judgment-free, confidential environment. Your privacy is protected while you explore your mental health journey.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-content">
+                        <h4>Personalized Support</h4>
+                        <p>Receive tailored recommendations based on your unique situation, mood, and preferences. Every interaction is customized to your specific needs.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">🤝</div>
+                    <div class="benefit-content">
+                        <h4>Bridge to Professional Care</h4>
+                        <p>Seamlessly connect with licensed therapists and counselors when you're ready for professional support. We facilitate the transition to human care.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item fade-in">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-content">
+                        <h4>Track Progress</h4>
+                        <p>Monitor your mental health journey with gentle check-ins and progress tracking, helping you recognize patterns and celebrate improvements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Myths & Facts Section -->
+    <section class="myths-facts" id="myths">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Mental Health: Myths vs Facts</h2>
+                <p>Breaking stigma through education and truth</p>
+            </div>
+            
+            <div class="myths-grid">
+                <div class="myth-card fade-in">
+                    <div class="myth-label myth">MYTH</div>
+                    <h4>"Mental health problems only affect weak people"</h4>
+                    <p>This harmful stereotype prevents many from seeking help and perpetuates unnecessary shame around mental health struggles.</p>
+                </div>
+                
+                <div class="myth-card fade-in">
+                    <div class="myth-label fact">FACT</div>
+                    <h4>Mental health conditions can affect anyone</h4>
+                    <p>Mental health challenges are medical conditions that can impact anyone regardless of age, gender, strength, or background. Seeking help demonstrates courage and self-awareness.</p>
+                </div>
+                
+                <div class="myth-card fade-in">
+                    <div class="myth-label myth">MYTH</div>
+                    <h4>"You can just 'snap out of' depression or anxiety"</h4>
+                    <p>This misconception minimizes real medical conditions and suggests that willpower alone is sufficient for recovery.</p>
+                </div>
+                
+                <div class="myth-card fade-in">
+                    <div class="myth-label fact">FACT</div>
+                    <h4>Mental health conditions require proper treatment</h4>
+                    <p>Like any medical condition, mental health disorders benefit from professional treatment, which may include therapy, medication, lifestyle changes, and support systems.</p>
+                </div>
+                
+                <div class="myth-card fade-in">
+                    <div class="myth-label myth">MYTH</div>
+                    <h4>"Talking about mental health makes it worse"</h4>
+                    <p>Fear that discussing mental health openly will somehow worsen the situation or plant negative ideas.</p>
+                </div>
+                
+                <div class="myth-card fade-in">
+                    <div class="myth-label fact">FACT</div>
+                    <h4>Open conversations promote healing and understanding</h4>
+                    <p>Discussing mental health reduces stigma, validates experiences, and helps people feel less alone. Communication is a cornerstone of recovery and prevention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Our Partner Doctors</h2>
+                <p>Connect with experienced mental health professionals who work alongside MindMate</p>
+            </div>
+            
+            <div class="doctors-grid">
+                <div class="doctor-card fade-in">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Priyanka Ambhore</h3>
+                        <div class="doctor-specialty">Child Psychologist</div>
+                        <div class="doctor-experience">7+ years experience</div>
+                        <div class="doctor-hospital">Dr. D. Y. Patil Medical College, Hospital & Research Centre, Pune</div>
+                        <button class="doctor-contact" onclick="selectDoctor('dr-priyanka')">Book Consultation</button>
+                    </div>
+                </div>
+                
+                <div class="doctor-card fade-in">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Kiran Advane</h3>
+                        <div class="doctor-specialty">Psychologist</div>
+                        <div class="doctor-experience">8+ years experience</div>
+                        <div class="doctor-hospital">Joshi Hospital & Man Arogya Kendra, Shirdi</div>
+                        <button class="doctor-contact" onclick="selectDoctor('dr-kiran')">Book Consultation</button>
+                    </div>
+                </div>
+                
+                <div class="doctor-card fade-in">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Amruta Bansode</h3>
+                        <div class="doctor-specialty">Master's of Psychology, PG Diploma in Counseling</div>
+                        <div class="doctor-experience">Specialized in counseling</div>
+                        <div class="doctor-hospital">Dr. D. Y. Patil Medical College, Hospital & Research Centre, Pune</div>
+                        <button class="doctor-contact" onclick="selectDoctor('amruta')">Book Consultation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>🤖 MindMate</h3>
+            <p>Your trusted companion for mental health and wellness. Always here, always caring.</p>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MindMate. All rights reserved. | Empowering mental wellness through technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Booking form functionality
+        let selectedTime = '';
+        let jitsiApi = null;
+
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTime = this.getAttribute('data-time');
+            });
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('appointmentDate').setAttribute('min', today);
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedTime) {
+                alert('Please select a time slot');
+                return;
+            }
+
+            const formData = new FormData(this);
+            const appointmentData = {
+                name: formData.get('patientName'),
+                email: formData.get('patientEmail'),
+                phone: formData.get('patientPhone'),
+                doctor: formData.get('doctorSelect'),
+                date: formData.get('appointmentDate'),
+                time: selectedTime
+            };
+
+            // Show confirmation
+            if (confirm(`Confirm appointment with ${getDoctorName(appointmentData.doctor)} on ${appointmentData.date} at ${formatTime(appointmentData.time)}?`)) {
+                startVideoCall(appointmentData);
+            }
+        });
+
+        function getDoctorName(doctorValue) {
+            const doctors = {
+                'dr-priyanka': 'Dr. Priyanka Ambhore',
+                'dr-kiran': 'Dr. Kiran Advane',
+                'amruta': 'Amruta Bansode'
+            };
+            return doctors[doctorValue] || '';
+        }
+
+        function formatTime(time) {
+            const [hours, minutes] = time.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const displayHour = hour > 12 ? hour - 12 : hour;
+            return `${displayHour}:${minutes} ${ampm}`;
+        }
+
+        function startVideoCall(appointmentData) {
+            const meetingFrame = document.getElementById('meetingFrame');
+            const meetingDetails = document.getElementById('meetingDetails');
+            
+            // Show meeting frame
+            meetingFrame.classList.add('active');
+            meetingDetails.innerHTML = `
+                <strong>Meeting with ${getDoctorName(appointmentData.doctor)}</strong><br>
+                Date: ${appointmentData.date} | Time: ${formatTime(appointmentData.time)}<br>
+                Patient: ${appointmentData.name}
+            `;
+
+            // Scroll to meeting frame
+            meetingFrame.scrollIntoView({ behavior: 'smooth' });
+
+            // Generate unique room name
+            const roomName = `mindmate-${appointmentData.doctor}-${Date.now()}`;
+            
+            // Jitsi configuration
+            const domain = '8x8.vc';
+            const options = {
+                roomName: roomName,
+                width: '100%',
+                height: '100%',
+                parentNode: document.querySelector('#jitsi-container'),
+                userInfo: {
+                    displayName: appointmentData.name
+                },
+                configOverwrite: {
+                    startWithAudioMuted: false,
+                    startWithVideoMuted: false,
+                    enableWelcomePage: false,
+                    prejoinPageEnabled: false
+                },
+                interfaceConfigOverwrite: {
+                    TOOLBAR_BUTTONS: [
+                        'microphone', 'camera', 'closedcaptions', 'desktop',
+                        'fullscreen', 'fodeviceselection', 'hangup', 'chat',
+                        'settings', 'videoquality', 'filmstrip'
+                    ],
+                    SHOW_JITSI_WATERMARK: false,
+                    SHOW_WATERMARK_FOR_GUESTS: false
+                }
+            };
+
+            // Initialize Jitsi
+            if (typeof JitsiMeetExternalAPI !== 'undefined') {
+                jitsiApi = new JitsiMeetExternalAPI(domain, options);
+                
+                jitsiApi.addEventListener('videoConferenceJoined', () => {
+                    console.log('User joined the meeting');
+                });
+
+                jitsiApi.addEventListener('videoConferenceLeft', () => {
+                    console.log('User left the meeting');
+                    meetingFrame.classList.remove('active');
+                    if (jitsiApi) {
+                        jitsiApi.dispose();
+                        jitsiApi = null;
+                    }
+                });
+            } else {
+                console.error('Jitsi Meet API not loaded');
+                alert('Video calling service is currently unavailable. Please try again later.');
+            }
+        }
+
+        // Select doctor from partner section
+        function selectDoctor(doctorValue) {
+            document.getElementById('doctorSelect').value = doctorValue;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Header background change on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(37, 99, 235, 0.95)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%)';
+            }
+        });
+
+        // Add interactive effects to service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-10px) scale(1)';
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add entrance animations
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+
+
+
+    
+  
+    <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2025/09/14/08/20250914084443-LZHHAXAG.js" defer></script>
+    
+</body>
+</html>
